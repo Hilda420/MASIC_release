@@ -1,0 +1,11 @@
+stage	template	nstlim	duration_ps
+min1	minimize.in	NA	NA
+min2	minimize.in	NA	NA
+min3	minimize.in	NA	NA
+min4	minimize.in	NA	NA
+heat	heat_100ps.in	50000	100
+dens1	density_npt.in	10000	20
+dens2	density_npt.in	25000	50
+dens3	density_npt.in	25000	50
+dens4	density_npt.in	25000	50
+

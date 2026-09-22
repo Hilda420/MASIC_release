@@ -1,0 +1,52 @@
+{
+  "name": "JQ1-YcN",
+  "temperature_kelvin": 300.0,
+  "salt_concentration_molar": 0.1,
+  "gb_model": 2,
+  "dielectric_by_residue_class": {
+    "nonpolar": 1,
+    "polar": 3,
+    "charged": 5
+  },
+  "residue_classes": {
+    "nonpolar": ["ALA", "VAL", "LEU", "ILE", "MET", "PHE", "TRP", "PRO", "GLY"],
+    "polar": ["SER", "THR", "ASN", "GLN", "TYR", "CYS"],
+    "charged": ["ASP", "GLU", "LYS", "ARG", "HID", "HIE", "HIP"]
+  },
+  "systems": {
+    "bi_brd4": {
+      "ligand_mask": ":128",
+      "print_res": "1-127,128",
+      "residues": [
+        "38_PHE", "40_TRP", "41_PRO", "42_PHE", "44_GLN", "45_PRO",
+        "46_VAL", "47_ASP", "51_LEU", "53_LEU", "54_PRO", "55_ASP",
+        "56_TYR", "58_LYS", "59_ILE", "91_MET", "92_PHE", "94_ASN",
+        "95_CYS", "98_TYR", "99_ASN", "104_ASP", "105_ILE", "108_MET"
+      ]
+    },
+    "bi_crbn": {
+      "ligand_mask": ":443",
+      "print_res": "1-442,443",
+      "residues": [
+        "31_MET", "349_TYR", "350_VAL", "351_ASN", "352_PRO", "353_HID",
+        "355_TYR", "357_HID", "371_ILE", "373_ARG", "377_GLU", "378_HID",
+        "379_SER", "380_TRP", "381_PHE", "386_TRP", "388_VAL", "390_GLN",
+        "392_LYS", "396_SER", "397_HID", "400_TRP", "402_PHE"
+      ]
+    },
+    "ternary": {
+      "ligand_mask": ":570",
+      "print_res": "1-442,443-569,570",
+      "residues": [
+        "350_VAL", "351_ASN", "352_PRO", "353_HID", "357_HID", "359_THR",
+        "371_ILE", "375_SER", "377_GLU", "378_HID", "379_SER", "380_TRP",
+        "381_PHE", "386_TRP", "388_VAL", "390_GLN", "396_SER", "397_HID",
+        "400_TRP", "402_PHE", "418_THR", "479_GLN", "480_PHE", "482_TRP",
+        "483_PRO", "484_PHE", "486_GLN", "487_PRO", "488_VAL", "489_ASP",
+        "493_LEU", "495_LEU", "498_TYR", "533_MET", "536_ASN", "537_CYS",
+        "540_TYR", "541_ASN", "542_LYS", "545_ASP", "546_ASP",
+        "547_ILE", "548_VAL", "550_MET"
+      ]
+    }
+  }
+}

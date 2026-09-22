@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Molecular-simulation outputs and restart files
+*.nc
+*.rst
+*.out
+*.log
+*.bak
+*.o[0-9]*
+*.prmtop
+*.inpcrd
+
+# Generated alanine-scanning work directories
+cases/
+**/run/
+**/dec/
+**/result/dec_energies.csv
+**/result/energy.csv
+**/result/final_decomp.dat
+
+# Local structure-prediction output
+af_output/
+

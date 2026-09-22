@@ -1,0 +1,18 @@
+# BRD4-ligand binary contacts
+parm ./model.prmtop
+trajin ./md500ns.nc
+
+autoimage
+strip :WAT
+strip :Na+
+strip :Cl-
+
+nativecontacts :1-127 :128 \
+  byresidue distance 4.5 skipnative \
+  series resseries present \
+  resseriesout brd4_lig_respairs.dat \
+  out brd4_lig_summary.dat \
+  name BRD4_LIG
+
+run
+quit

@@ -1,0 +1,35 @@
+# Ternary interface contacts
+parm ./model.prmtop
+trajin ./md500ns.nc
+
+autoimage
+strip :WAT
+strip :Na+
+strip :Cl-
+
+# BRD4-ligand
+nativecontacts :443-569 :570 \
+  byresidue distance 4.5 skipnative \
+  series resseries present \
+  resseriesout brd4_lig_respairs.dat \
+  out brd4_lig_summary.dat \
+  name BRD4_LIG
+
+# Ligand-CRBN
+nativecontacts :570 :1-442 \
+  byresidue distance 4.5 skipnative \
+  series resseries present \
+  resseriesout lig_crbn_respairs.dat \
+  out lig_crbn_summary.dat \
+  name LIG_CRBN
+
+# Reduced BRD4-CRBN protein-protein interface
+nativecontacts :479-480,482-484,486-489,493,495,498,533,536-537,540-542,545-548,550 :350-353,357,359,371,375,377-381,386,388,390,396-397,400,402,418 \
+  byresidue distance 4.5 skipnative \
+  series resseries present \
+  resseriesout brd4_crbn_respairs.dat \
+  out brd4_crbn_summary.dat \
+  name BRD4_CRBN
+
+run
+quit
