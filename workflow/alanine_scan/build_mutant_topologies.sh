@@ -16,9 +16,8 @@ while IFS= read -r -d '' run_dir; do
     cd "$run_dir"
     tleap -f leap.in > leap.log 2>&1
     ante-MMPBSA.py -p model.prmtop --radii mbondi2 \
-      -c com_mut.prmtop -r rec_mut.prmtop -l lig_mut.prmtop \
+      -c com_mut.prmtop -r rec_mut.prmtop \
       -s ':Cl-,Na+,WAT' -n "$ligand_mask" > ante.log 2>&1
   )
   echo "[ok] $run_dir"
 done < <(find "$cases_dir" -mindepth 2 -maxdepth 2 -type d -name run -print0)
-

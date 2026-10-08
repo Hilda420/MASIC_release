@@ -39,8 +39,8 @@ conda env create -f environment.yml
 conda activate masic-workflow
 ```
 
-Amber, AmberTools, MPI, PyMOL, and scheduler configuration are site-specific
-and are not installed by this environment file.
+Amber, AmberTools, MPI, and scheduler configuration are site-specific and are
+not installed by this environment file.
 
 ## Workflow
 
@@ -90,10 +90,9 @@ are not included.
 
 - The available production input is a 300 ns NVT run despite its original
   `md500ns` filename. It is published here as `production_300ns.in`.
-- The recovered JQ1-YcN extraction scripts select 5,000 trajectory frames.
-  With a 10 ps trajectory-write interval, this corresponds to 50 ns rather
-  than the 100 ns analysis segment stated in the manuscript. This discrepancy
-  should be resolved before publication.
+- For the 300 ns production trajectory written every 10 ps, the JQ1-YcN
+  configuration analyzes frames 20,001--30,000, corresponding to the final
+  100 ns.
 
 ## Citation and license
 

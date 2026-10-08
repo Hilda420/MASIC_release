@@ -66,6 +66,5 @@ def main() -> None:
         raise SystemExit(f"Mutation failed for {failures} case(s)")
 
 
-if __name__ == "__main__":
+if __name__ in ("__main__", "pymol"):
     main()
-

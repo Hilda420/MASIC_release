@@ -1,17 +1,21 @@
 source leaprc.protein.ff14SB
 source leaprc.gaff2
 source leaprc.water.tip3p
+set default PBRadii mbondi2
 loadamberparams frcmod.ionsjc_tip3p
 loadoff lig.lib
 loadamberparams lig.frcmod
 
 protein = loadpdb protein.pdb
 ligand = loadmol2 ligand.mol2
+saveamberparm protein rec.prmtop rec.inpcrd
+saveamberparm ligand lig.prmtop lig.inpcrd
 model = combine {protein ligand}
+saveamberparm model com.prmtop com.inpcrd
+savepdb model com.pdb
 solvatebox model TIP3PBOX 10.0
 addions model Cl- 0
 addions model Na+ 0
 saveamberparm model model.prmtop model.inpcrd
 savepdb model model.pdb
 quit
-

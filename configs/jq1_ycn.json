@@ -3,6 +3,11 @@
   "temperature_kelvin": 300.0,
   "salt_concentration_molar": 0.1,
   "gb_model": 2,
+  "analysis_frames": {
+    "start": 20001,
+    "end": 30000,
+    "interval": 1
+  },
   "dielectric_by_residue_class": {
     "nonpolar": 1,
     "polar": 3,

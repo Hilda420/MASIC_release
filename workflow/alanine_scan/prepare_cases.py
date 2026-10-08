@@ -27,14 +27,20 @@ def dielectric(resname: str, config: dict) -> int:
     raise ValueError(f"Residue {resname!r} has no dielectric class")
 
 
-def write_mmgbsa(path: Path, epsin: int, print_res: str) -> None:
+def write_mmgbsa(
+    path: Path,
+    intdiel: int,
+    print_res: str,
+    frames: dict[str, int],
+) -> None:
     path.write_text(
         "&general\n"
         "  use_sander=1,\n"
-        "  startframe=1, interval=5, keep_files=2,\n"
+        f"  startframe={frames['start']}, endframe={frames['end']}, "
+        f"interval={frames['interval']}, keep_files=2,\n"
         "/\n"
         "&gb\n"
-        f"  igb=2, epsin={epsin}, epsout=80, saltcon=0.100,\n"
+        f"  igb=2, intdiel={intdiel}, extdiel=80, saltcon=0.100,\n"
         "/\n"
         "&decomp\n"
         f'  idecomp=1, print_res="{print_res}",\n'
@@ -68,7 +74,8 @@ def main() -> None:
         raise SystemExit(f"Missing trajectory: {trajectory}")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    manifest = ["case,resid,resname,epsin,trajectory"]
+    frames = config["analysis_frames"]
+    manifest = ["case,resid,resname,intdiel,trajectory"]
     for case in system["residues"]:
         parts = case.split("_")
         if len(parts) == 2:
@@ -84,10 +91,15 @@ def main() -> None:
         result_dir.mkdir(parents=True, exist_ok=True)
         for name in SMALL_INPUTS:
             shutil.copy2(args.input_dir / name, run_dir / name)
-        epsin = dielectric(resname, config)
-        write_mmgbsa(run_dir / "mmgbsa.in", epsin, system["print_res"])
+        intdiel = dielectric(resname, config)
+        write_mmgbsa(
+            run_dir / "mmgbsa.in",
+            intdiel,
+            system["print_res"],
+            frames,
+        )
         manifest.append(
-            f"{case},{resid},{resname},{epsin},{trajectory.resolve()}"
+            f"{case},{resid},{resname},{intdiel},{trajectory.resolve()}"
         )
 
     (args.output_dir / "cases.csv").write_text(
@@ -98,4 +110,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
