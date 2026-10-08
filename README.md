@@ -88,9 +88,6 @@ are not included.
 
 ## Reproducibility notes
 
-- The manuscript describes a 30 ns NPT equilibration. The recovered inputs
-  document only the shorter staged preparation protocol; a 30 ns NPT input was
-  not found in the JQ1-YcN directory.
 - The available production input is a 300 ns NVT run despite its original
   `md500ns` filename. It is published here as `production_300ns.in`.
 - The recovered JQ1-YcN extraction scripts select 5,000 trajectory frames.
