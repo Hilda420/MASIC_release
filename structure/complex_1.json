@@ -17,7 +17,7 @@
     {
         "ligand": {
             "id":"K",
-            "smiles":"C1=CC(Cl)=CC=C1/C1=C/[C@@H](CC(=O)NCCCCCCCCC(=O)N[C@@H](CC2=CC=C(O)C=C2)C(=O)N[C@@H]2C(=O)NC(=O)C2)C2=NN=C(C)N2C2SC(C)=C(C)C\\1=2"
+            "smiles":"C1[C@H](NC([C@H](CC2=CC=C(O)C=C2)NC(=O)CCCCCCCCNC(=O)C[C@@H]2/N=C(/C3=CC=C(Cl)C=C3)\\C3C(C)=C(C)SC=3N3C(C)=NN=C23)=O)C(=O)NC1=O"
         }
         }
   ],
